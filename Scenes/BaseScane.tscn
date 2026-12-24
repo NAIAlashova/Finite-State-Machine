@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://86yg8n8bwxo4"]
+
+[ext_resource type="PackedScene" uid="uid://dhm7cx8tydopt" path="res://Scenes/NPC.tscn" id="1_vj7ut"]
+
+[sub_resource type="Environment" id="Environment_mti6b"]
+reflected_light_source = 2
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_mti6b"]
+size = Vector2(20, 20)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_4kxuq"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_mti6b"]
+size = Vector3(14, 3, 14)
+
+[node name="Node" type="Node3D" unique_id=2040628396]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1135519960]
+environment = SubResource("Environment_mti6b")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=21477912]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=240380103]
+mesh = SubResource("PlaneMesh_mti6b")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=1141973518]
+shape = SubResource("WorldBoundaryShape3D_4kxuq")
+
+[node name="SaveZone" type="Area3D" parent="." unique_id=4688932]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SaveZone" unique_id=604320647]
+transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)
+shape = SubResource("BoxShape3D_mti6b")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1812349268]
+transform = Transform3D(-4.3265896e-08, 0.62506694, -0.78057116, 6.2247647e-09, 0.78057116, 0.62506694, 1, 2.2185207e-08, -3.7663007e-08, -11.72971, 5.89699, 0)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1094011442]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 7, 0)
+light_color = Color(0.47843137, 1, 0.5882353, 1)
+light_energy = 10.0
+light_indirect_energy = 3.0
+spot_range = 14.996037
+spot_angle = 62.650494
+
+[node name="CharacterBody3D" parent="." unique_id=1020124560 instance=ExtResource("1_vj7ut")]
+
+[node name="StateController" parent="CharacterBody3D" index="2" unique_id=1026895454 node_paths=PackedStringArray("States")]
+States = [NodePath("WalkState"), null, null]
+
+[node name="WalkState" parent="CharacterBody3D/StateController" index="0" unique_id=1212272075 node_paths=PackedStringArray("Markers")]
+Markers = [NodePath("../../../Markers/Marker3D_1"), NodePath("../../../Markers/Marker3D_2"), NodePath("../../../Markers/Marker3D_3"), NodePath("../../../Markers/Marker3D_4"), NodePath("../../../Markers/Marker3D_5"), NodePath("../../../Markers/Marker3D_6"), NodePath("../../../Markers/Marker3D_7")]
+
+[node name="Markers" type="Node3D" parent="." unique_id=532729142]
+
+[node name="Marker3D_1" type="Marker3D" parent="Markers" unique_id=1250509653]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="Marker3D_2" type="Marker3D" parent="Markers" unique_id=190391434]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 0, 3)
+
+[node name="Marker3D_3" type="Marker3D" parent="Markers" unique_id=193525388]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 0, -4)
+
+[node name="Marker3D_4" type="Marker3D" parent="Markers" unique_id=1274368353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, -3)
+
+[node name="Marker3D_5" type="Marker3D" parent="Markers" unique_id=2131139106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0, 9)
+
+[node name="Marker3D_6" type="Marker3D" parent="Markers" unique_id=131776385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 0, 7)
+
+[node name="Marker3D_7" type="Marker3D" parent="Markers" unique_id=1137517881]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, -6)
+
+[editable path="CharacterBody3D"]
