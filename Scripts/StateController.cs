@@ -30,11 +30,11 @@ public partial class StateController : Node
 
     public void ChangeState(string newState)
     {
+        GD.Print($"{currentStateID} finished");
         currentStateID = newState;
         int index = Array.IndexOf(StatesID, currentStateID);
         currentState = States[index] as State;
         currentState.Enter();
-        GD.Print($"{newState} finished");
         GD.Print($"{currentStateID} start");
     }
 }

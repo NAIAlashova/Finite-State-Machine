@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://i0o27etg8bhf" path="res://Scripts/StateController.cs" id="1_fo5tq"]
 [ext_resource type="Script" uid="uid://dttm7lgxbkews" path="res://Scripts/WalkState.cs" id="2_xs5w8"]
+[ext_resource type="Script" uid="uid://bv3ciixcq4mdd" path="res://Scripts/TiredState.cs" id="3_xs5w8"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_mti6b"]
 
@@ -20,10 +21,14 @@ shape = SubResource("BoxShape3D_4kxuq")
 
 [node name="StateController" type="Node" parent="." unique_id=1026895454 node_paths=PackedStringArray("States")]
 script = ExtResource("1_fo5tq")
-States = []
+States = [NodePath("WalkState"), NodePath("TiredState"), null]
 metadata/_custom_type_script = "uid://i0o27etg8bhf"
 
 [node name="WalkState" type="Node" parent="StateController" unique_id=1212272075 node_paths=PackedStringArray("Markers")]
 script = ExtResource("2_xs5w8")
 Markers = []
 metadata/_custom_type_script = "uid://dttm7lgxbkews"
+
+[node name="TiredState" type="Node" parent="StateController" unique_id=1674720344]
+script = ExtResource("3_xs5w8")
+metadata/_custom_type_script = "uid://bv3ciixcq4mdd"

@@ -46,10 +46,11 @@ spot_angle = 62.650494
 [node name="CharacterBody3D" parent="." unique_id=1020124560 instance=ExtResource("1_vj7ut")]
 
 [node name="StateController" parent="CharacterBody3D" index="2" unique_id=1026895454 node_paths=PackedStringArray("States")]
-States = [NodePath("WalkState"), null, null]
+States = [NodePath("WalkState"), NodePath("TiredState"), null]
 
 [node name="WalkState" parent="CharacterBody3D/StateController" index="0" unique_id=1212272075 node_paths=PackedStringArray("Markers")]
 Markers = [NodePath("../../../Markers/Marker3D_1"), NodePath("../../../Markers/Marker3D_2"), NodePath("../../../Markers/Marker3D_3"), NodePath("../../../Markers/Marker3D_4"), NodePath("../../../Markers/Marker3D_5"), NodePath("../../../Markers/Marker3D_6"), NodePath("../../../Markers/Marker3D_7")]
+TiredWaitTime = 5.0
 
 [node name="Markers" type="Node3D" parent="." unique_id=532729142]
 

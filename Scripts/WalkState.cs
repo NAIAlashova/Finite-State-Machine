@@ -13,7 +13,7 @@ public partial class WalkState : Node, State
     private Marker3D[] Markers;
     private Marker3D currentMarker;
     [Export]
-    private float Speed = 2f;
+    private float Speed = 3f;
     [Export]
     private float TiredWaitTime = 60f;
 
