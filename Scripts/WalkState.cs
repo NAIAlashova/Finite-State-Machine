@@ -1,9 +1,9 @@
 using Godot;
 using System;
-using System.Runtime.InteropServices;
+using System.ComponentModel.DataAnnotations;
 
 [GlobalClass]
-public partial class WalkState : Node, State
+public partial class WalkState : Node, PeacefulState
 {
     public CharacterBody3D parentNode {get; set;}
     private StateController controller;
@@ -29,6 +29,8 @@ public partial class WalkState : Node, State
         timer.WaitTime = TiredWaitTime;
         AddChild(timer);
         timer.Start();
+
+        currentMarker = GetMarker();
     }
 
     public void Process()
@@ -48,11 +50,12 @@ public partial class WalkState : Node, State
             nextState = "TiredState";
             Exit();
         }
-        //if (!isEnteredSaveZone)
-        //{
-            //nextState = "ScaredState";
-            //Exit();
-        //}
+    }
+
+    public void LeaveSaveZone()
+    {
+        nextState = "ScaredState";
+        Exit();
     }
 
     private Marker3D GetMarker()

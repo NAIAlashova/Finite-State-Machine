@@ -13,6 +13,15 @@ size = Vector2(20, 20)
 [sub_resource type="BoxShape3D" id="BoxShape3D_mti6b"]
 size = Vector3(14, 3, 14)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vx120"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.5294118, 0.70980394, 0.1764706, 0.54901963)
+
+[sub_resource type="BoxMesh" id="BoxMesh_4kxuq"]
+material = SubResource("StandardMaterial3D_vx120")
+size = Vector3(14, 3, 14)
+
 [node name="Node" type="Node3D" unique_id=2040628396]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1135519960]
@@ -32,6 +41,10 @@ shape = SubResource("WorldBoundaryShape3D_4kxuq")
 transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 0, 0, 0)
 shape = SubResource("BoxShape3D_mti6b")
 
+[node name="MeshCollision3D" type="MeshInstance3D" parent="SaveZone" unique_id=1818074986]
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 0, 0)
+mesh = SubResource("BoxMesh_4kxuq")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1812349268]
 transform = Transform3D(-4.3265896e-08, 0.62506694, -0.78057116, 6.2247647e-09, 0.78057116, 0.62506694, 1, 2.2185207e-08, -3.7663007e-08, -11.72971, 5.89699, 0)
 
@@ -45,8 +58,8 @@ spot_angle = 62.650494
 
 [node name="CharacterBody3D" parent="." unique_id=1020124560 instance=ExtResource("1_vj7ut")]
 
-[node name="StateController" parent="CharacterBody3D" index="2" unique_id=1026895454 node_paths=PackedStringArray("States")]
-States = [NodePath("WalkState"), NodePath("TiredState"), null]
+[node name="StateController" parent="CharacterBody3D" index="2" unique_id=1026895454 node_paths=PackedStringArray("SaveZone")]
+SaveZone = NodePath("../../SaveZone")
 
 [node name="WalkState" parent="CharacterBody3D/StateController" index="0" unique_id=1212272075 node_paths=PackedStringArray("Markers")]
 Markers = [NodePath("../../../Markers/Marker3D_1"), NodePath("../../../Markers/Marker3D_2"), NodePath("../../../Markers/Marker3D_3"), NodePath("../../../Markers/Marker3D_4"), NodePath("../../../Markers/Marker3D_5"), NodePath("../../../Markers/Marker3D_6"), NodePath("../../../Markers/Marker3D_7")]

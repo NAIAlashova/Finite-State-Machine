@@ -1,9 +1,8 @@
 using Godot;
 using System;
-using System.Runtime.InteropServices;
 
 [GlobalClass]
-public partial class TiredState : Node, State
+public partial class TiredState : Node, PeacefulState
 {
     public CharacterBody3D parentNode {get; set;}
     private StateController controller;
@@ -33,12 +32,13 @@ public partial class TiredState : Node, State
     public void Process()
     {
         parentNode.MoveAndSlide();
-        //if (!isEnteredSaveZone)
-        //{
-            //Exit();
-        //}
     }
 
+    public void LeaveSaveZone()
+    {
+        Exit();
+    }
+    
     public void Exit()
     {
         controller.ChangeState(nextState);
