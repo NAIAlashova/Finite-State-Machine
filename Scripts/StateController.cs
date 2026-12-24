@@ -18,6 +18,7 @@ public partial class StateController : Node
         parentNode = GetParent<CharacterBody3D>();
         SaveZone.BodyExited += OnBodyExited;
 
+        // Запуск работы первого состояния
         int index = Array.IndexOf(StatesID, currentStateID);
         currentState = States[index] as State;
         currentState.Enter();
@@ -35,6 +36,8 @@ public partial class StateController : Node
             }
         }
     }
+
+    // Запуск обновления текущего состояния каждый фрейм
     public override void _Process(double delta)
     {
         if (currentState != null)
@@ -43,6 +46,7 @@ public partial class StateController : Node
         }
     }
 
+    // Метод, который вызывают состояния, если соблюдены все условия и необходим переход в новое состояние.
     public void ChangeState(string newState)
     {
         GD.Print($"{currentStateID} finished");

@@ -24,6 +24,7 @@ public partial class WalkState : Node, PeacefulState
     }
     public void Enter()
     {
+        // Запуск таймера условия перехода в другое состояние.
         timer = new Timer();
         timer.OneShot = true;
         timer.WaitTime = TiredWaitTime;
@@ -35,6 +36,7 @@ public partial class WalkState : Node, PeacefulState
 
     public void Process()
     {
+        // Вычисление направления движения.
         Vector3 pos = parentNode.GlobalPosition;
         if (currentMarker == null || ((pos - currentMarker.GlobalPosition).Length() < 1f))
         {
@@ -45,6 +47,7 @@ public partial class WalkState : Node, PeacefulState
         parentNode.Velocity = velocity;
         parentNode.MoveAndSlide();
 
+        // Проверка на соблюдение условий выхода из данного состояния
         if (timer != null && timer.IsStopped())
         {
             nextState = "TiredState";
@@ -52,12 +55,14 @@ public partial class WalkState : Node, PeacefulState
         }
     }
 
+    // Вызов данного метода является одним из условий перехода из данного состояния в другое (см. README).
     public void LeaveSaveZone()
     {
         nextState = "ScaredState";
         Exit();
     }
 
+    // Выбор случайного нового маркера из списка предложенных.
     private Marker3D GetMarker()
     {
         int index = GD.RandRange(0, Markers.Length - 1);
@@ -82,5 +87,6 @@ public partial class WalkState : Node, PeacefulState
     public void Exit()
     {
         controller.ChangeState(nextState);
+        timer.QueueFree();
     }
 }

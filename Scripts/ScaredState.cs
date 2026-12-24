@@ -25,7 +25,7 @@ public partial class ScaredState : Node, State
     }
     public void Enter()
     {
-        // Запускается таймер, в рамках которого сущность отражает преход в новое состояние
+        // Запускается таймер, в рамках которого сущность отражает переход в новое состояние
         timer = new Timer();
         timer.OneShot = true;
         timer.WaitTime = ScaredTime;
@@ -53,7 +53,7 @@ public partial class ScaredState : Node, State
             Vector3 pos = startPosition + new Vector3(offsetX, 0f, offsetZ);
             parentNode.Position = pos;
         }
-        // Проверка условия для перехода в слудующее состояние
+        // Проверка условия для перехода в следующее состояние
         float direction = (SavePosition - parentNode.GlobalPosition).Length();
         if (direction <= 1.5f)
         {
@@ -64,5 +64,6 @@ public partial class ScaredState : Node, State
     public void Exit()
     {
         controller.ChangeState(nextState);
+        timer.QueueFree();
     }
 }

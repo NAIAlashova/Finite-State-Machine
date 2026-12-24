@@ -7,7 +7,6 @@ public partial class TiredState : Node, PeacefulState
     public CharacterBody3D parentNode {get; set;}
     private StateController controller;
     private string nextState = "ScaredState";
-    private Marker3D currentMarker;
     [Export]
     private float Speed = 1f;
 
@@ -22,10 +21,11 @@ public partial class TiredState : Node, PeacefulState
         parentNode.Velocity = velocity;
     }
 
+    // Генерация направления, в котором в дальнейшем будет двигаться тело
     private Vector3 GetRotation()
     {
         float angle = GD.Randf() * Mathf.Tau;
-        Vector3 newRotation = Vector3.Forward.Rotated(Vector3.Up, angle);;
+        Vector3 newRotation = Vector3.Forward.Rotated(Vector3.Up, angle);
         return newRotation;
     }
 
@@ -34,6 +34,8 @@ public partial class TiredState : Node, PeacefulState
         parentNode.MoveAndSlide();
     }
 
+    // Вызов этого метода является единственным условием выхода.
+    // Вызов данного метода через некоторое время неизбежен по логике игры (см. README). 
     public void LeaveSaveZone()
     {
         Exit();
