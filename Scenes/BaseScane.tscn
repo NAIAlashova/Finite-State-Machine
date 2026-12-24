@@ -16,11 +16,11 @@ size = Vector3(14, 3, 14)
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vx120"]
 transparency = 1
 cull_mode = 2
-albedo_color = Color(0.5294118, 0.70980394, 0.1764706, 0.54901963)
+albedo_color = Color(0.5294118, 0.70980394, 0.1764706, 0.27450982)
 
 [sub_resource type="BoxMesh" id="BoxMesh_4kxuq"]
 material = SubResource("StandardMaterial3D_vx120")
-size = Vector3(14, 3, 14)
+size = Vector3(14, 10, 14)
 
 [node name="Node" type="Node3D" unique_id=2040628396]
 
@@ -42,7 +42,7 @@ transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70
 shape = SubResource("BoxShape3D_mti6b")
 
 [node name="MeshCollision3D" type="MeshInstance3D" parent="SaveZone" unique_id=1818074986]
-transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 0, 0)
+transform = Transform3D(0.7071067, 0, 0.7071067, 0, 1, 0, -0.7071067, 0, 0.7071067, 0, 3, 0)
 mesh = SubResource("BoxMesh_4kxuq")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1812349268]
@@ -50,11 +50,11 @@ transform = Transform3D(-4.3265896e-08, 0.62506694, -0.78057116, 6.2247647e-09, 
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1094011442]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 7, 0)
-light_color = Color(0.47843137, 1, 0.5882353, 1)
-light_energy = 10.0
-light_indirect_energy = 3.0
-spot_range = 14.996037
-spot_angle = 62.650494
+light_color = Color(0.94582075, 0.86968094, 0.5842262, 1)
+light_energy = 11.0
+light_indirect_energy = 2.5
+spot_range = 26.738968
+spot_angle = 65.63169
 
 [node name="CharacterBody3D" parent="." unique_id=1020124560 instance=ExtResource("1_vj7ut")]
 

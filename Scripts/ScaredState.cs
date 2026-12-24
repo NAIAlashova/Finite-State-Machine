@@ -14,7 +14,9 @@ public partial class ScaredState : Node, State
     [Export]
     private float Speed = 5f;
     [Export]
-    private float ScaredTime = 5f;
+    private float ScaredTime = 2f;
+    [Export] 
+    private float _amplitude = 0.1f;
 
     public override void _Ready()
     {
@@ -34,7 +36,7 @@ public partial class ScaredState : Node, State
 
     public void Process()
     {
-        if (timer != null & timer.IsStopped())
+        if (timer != null && timer.IsStopped())
         {
             // Движение к безопасной позиции
             Vector3 pos = parentNode.GlobalPosition;
@@ -46,6 +48,10 @@ public partial class ScaredState : Node, State
         else
         {
             // Анимация страха
+            float offsetX = (float)GD.RandRange(-_amplitude, _amplitude);
+            float offsetZ = (float)GD.RandRange(-_amplitude, _amplitude);
+            Vector3 pos = startPosition + new Vector3(offsetX, 0f, offsetZ);
+            parentNode.Position = pos;
         }
         // Проверка условия для перехода в слудующее состояние
         float direction = (SavePosition - parentNode.GlobalPosition).Length();
