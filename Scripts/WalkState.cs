@@ -10,12 +10,12 @@ public partial class WalkState : Node, PeacefulState
     private string nextState;
     private Timer timer;
     [Export]
+    private float TiredWaitTime = 10f;
+    [Export]
     private Marker3D[] Markers;
     private Marker3D currentMarker;
     [Export]
     private float Speed = 2.5f;
-    [Export]
-    private float TiredWaitTime = 60f;
 
     public override void _Ready()
     {
@@ -81,6 +81,7 @@ public partial class WalkState : Node, PeacefulState
             }
             currentMarker = Markers[index];
         }
+        parentNode.LookAt(currentMarker.GlobalPosition);
         return currentMarker;
     }
 

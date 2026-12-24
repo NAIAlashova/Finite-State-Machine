@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qjnjps8i3xik"
-path="res://.godot/imported/UML-диаграмма.drawio.png-79809c9b68af6bf5ec89f004e568a769.ctex"
+uid="uid://br6c4k6k00l66"
+path="res://.godot/imported/UML-диаграмма.png-ac104dabb6baacad16d1978f62c16cf1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://UML-диаграмма.drawio.png"
-dest_files=["res://.godot/imported/UML-диаграмма.drawio.png-79809c9b68af6bf5ec89f004e568a769.ctex"]
+source_file="res://UML-диаграмма.png"
+dest_files=["res://.godot/imported/UML-диаграмма.png-ac104dabb6baacad16d1978f62c16cf1.ctex"]
 
 [params]
 

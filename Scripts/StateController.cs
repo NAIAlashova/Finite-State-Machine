@@ -5,7 +5,7 @@ using System.Runtime.Serialization;
 [GlobalClass]
 public partial class StateController : Node
 {
-    private String[] StatesID = ["WalkState", "TiredState", "ScaredState"];
+    private String[] StatesID = ["WalkState", "TiredState", "ScaredState", "RunState","WaitState"];
     private String currentStateID = "WalkState";
     [Export]
     private Node[] States;

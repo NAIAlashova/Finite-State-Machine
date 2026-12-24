@@ -4,6 +4,8 @@
 [ext_resource type="Script" uid="uid://dttm7lgxbkews" path="res://Scripts/WalkState.cs" id="2_xs5w8"]
 [ext_resource type="Script" uid="uid://bv3ciixcq4mdd" path="res://Scripts/TiredState.cs" id="3_xs5w8"]
 [ext_resource type="Script" uid="uid://bpcrih3c6p1hc" path="res://Scripts/ScaredState.cs" id="4_7fgga"]
+[ext_resource type="Script" uid="uid://xie6g8erylh8" path="res://Scripts/RunState.cs" id="5_17t5b"]
+[ext_resource type="Script" uid="uid://c08o3rqif0hcx" path="res://Scripts/WaitState.cs" id="6_faxwx"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7fgga"]
 albedo_color = Color(0.7384501, 0.15775302, 0.38704532, 1)
@@ -26,7 +28,7 @@ shape = SubResource("BoxShape3D_4kxuq")
 
 [node name="StateController" type="Node" parent="." unique_id=1026895454 node_paths=PackedStringArray("States")]
 script = ExtResource("1_fo5tq")
-States = [NodePath("WalkState"), NodePath("TiredState"), NodePath("ScaredState")]
+States = [NodePath("WalkState"), NodePath("TiredState"), NodePath("ScaredState"), NodePath("RunState"), NodePath("WaitState")]
 metadata/_custom_type_script = "uid://i0o27etg8bhf"
 
 [node name="WalkState" type="Node" parent="StateController" unique_id=1212272075 node_paths=PackedStringArray("Markers")]
@@ -41,3 +43,11 @@ metadata/_custom_type_script = "uid://bv3ciixcq4mdd"
 [node name="ScaredState" type="Node" parent="StateController" unique_id=726742739]
 script = ExtResource("4_7fgga")
 metadata/_custom_type_script = "uid://bpcrih3c6p1hc"
+
+[node name="RunState" type="Node" parent="StateController" unique_id=2038148404]
+script = ExtResource("5_17t5b")
+metadata/_custom_type_script = "uid://xie6g8erylh8"
+
+[node name="WaitState" type="Node" parent="StateController" unique_id=1480503137]
+script = ExtResource("6_faxwx")
+metadata/_custom_type_script = "uid://c08o3rqif0hcx"
